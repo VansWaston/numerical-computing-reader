@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数值计算 · 课件伴读</title>
+<link rel="stylesheet" href="style.css">
+<header><nav><a class="brand" href="#home"><i>∫</i> 数值计算</a><a href="#home">课件目录</a><a id="resume" hidden></a></nav></header>
+<main id="libraryPage">
+<div class="hero">
+<small>NUMERICAL COMPUTING</small>
+<h1>数值计算 <span>·</span> 课件伴读</h1>
+<p>4 个章节　/　5 个专题　/　675 页原课件</p>
+<svg viewBox="0 0 320 150" aria-hidden="true">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#dbe4da"/></pattern></defs>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<g stroke="#208374" stroke-width="1.4" fill="#d0e7da">
+<path d="M24 120V94L72 49L120 37L168 70L216 90L264 55V120Z"/>
+<path d="M72 49V120M120 37V120M168 70V120M216 90V120"/>
+<path d="M6 120H306M24 138V8" stroke="#62827c"/>
+<path d="M8 106C48 83 50 66 72 49S105 32 120 37C153 46 172 93 216 90S268 35 301 17" stroke="#123947" stroke-width="3" fill="none"/>
+<g fill="#fffbef" stroke-width="2.5"><circle cx="24" cy="94" r="4"/><circle cx="72" cy="49" r="4"/><circle cx="120" cy="37" r="4"/><circle cx="168" cy="70" r="4"/><circle cx="216" cy="90" r="4"/><circle cx="264" cy="55" r="4"/></g>
+</g><text x="167" y="36" fill="#215a57" font-size="19" font-style="italic">f(x)</text>
+</svg></div>
+<label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="query" type="search" aria-label="搜索全部课件" placeholder="搜索全部课件，例如 牛顿法、最小二乘、PINNs"></label>
+<div id="results" aria-live="polite"></div>
+<div id="library">
+<aside><strong>按问题串读</strong>
+<div>怎样拟合数据？ <a href="#7/p22">正交投影</a> → <a href="#0/p62">最小二乘</a> → <a href="#0/p90">非线性拟合</a></div>
+<div>怎样判断收敛？ <a href="#7/p51">收缩映射</a> → <a href="#2/p21">不动点迭代</a> → <a href="#2/p40">牛顿法</a></div>
+<div>怎样推进时间？ <a href="#1/p5">求积公式</a> → <a href="#3/p7">欧拉法</a> → <a href="#3/p35">龙格–库塔法</a> → <a href="#3/p60">稳定性</a></div>
+</aside>
+<div id="catalog"></div>
+<footer>导读与自测为补充学习材料，页码以 PDF 文件为准。阅读设计参考 <a href="https://char-lotte-xia.github.io/aisys-tutorial-for-babies/index.html">人工智能系统 · 逐页精读</a>。</footer>
+</div></main>
+<main id="reader" hidden></main>
+<dialog><form method="dialog"><button>关闭 ×</button></form><img alt="放大课件"></dialog>
+<script src="data.js"></script><script src="course.js"></script><script src="app.js"></script>
+</html>

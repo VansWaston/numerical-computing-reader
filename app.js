@@ -22,7 +22,7 @@ for(const [id] of course){
     if([0,1,2,3,5,6].includes(id)) body.splice(0,2)
     const extra=p===section.end ? [section.guide,section.q,section.a].join(' ') : ''
     const note=decks[id].notes[i]
-    const text=[...body,extra,label,name,section.title,...Object.values(note),i?'':intro].join(' ')
+    const text=[...body,extra,label,name,section.title,note.title,note.explanation,note.derivation,note.formula,note.example,note.question,note.answer,i?'':intro].join(' ')
     index.push({id,p,title:note.title,text:normalize(text)})
   })
 }
@@ -88,7 +88,7 @@ function show(){
     <article id="notes"><select aria-label="按小节和页码跳转"></select>
     <div class="lesson">
       <small>${s.title}　/　P${p}</small><h2 id="lessonTitle"></h2>
-      <p id="explanation"></p><p id="context"></p>
+      <p id="explanation"></p>
       <h3>公式推导</h3>
       <p id="derivation"></p>
       <div class="equation" tabindex="0" aria-label="本页公式"></div>
@@ -99,7 +99,7 @@ function show(){
     </div>
     <div class="bottomNav"><button data-step="-1" ${p===1?'disabled':''}>← 上一页</button>
       <a href="#home">目录</a><button data-step="1" ${p===total?'disabled':''}>下一页 →</button></div>
-    <details><summary>相关公式</summary><div class="reference"></div></details>
+    <details><summary>延伸阅读 · 背景与相关公式</summary><p id="context"></p><div class="reference"></div></details>
     ${p===s.end ? `<details><summary>小节回顾 · ${s.title}</summary><p>${s.guide}</p>
     <details><summary>小节自测</summary><p>${s.q}</p>
     <details><summary>查看答案</summary>${s.a}</details></details></details>` : ''}

@@ -82,3 +82,25 @@ article{min-width:0;overflow-wrap:anywhere}
   .bottomNav{display:flex;align-items:center;justify-content:space-between}
 }
 @media(max-height:700px) and (min-width:961px){.sheet{position:static}}
+
+/* 桌面阅读页保留一行导航，课件按可用宽度和视口高度等比缩放。 */
+#toggleNotes{display:none}
+@media(min-width:961px){
+  body:has(#reader:not([hidden])) header{display:none}
+  #reader{width:97%;padding:12px 0 0}
+  .bar{gap:18px;margin-bottom:12px;font-size:15px}
+  .bar h2{font-size:20px}
+  #toggleNotes{display:block;color:var(--green);font-size:15px;padding:4px 14px}
+  #toggleNotes:hover{color:white}
+  .layout{grid-template-columns:minmax(0,1fr) clamp(340px,25vw,540px);gap:clamp(16px,1.5vw,32px)}
+  .sheet{--reserved:166px;top:12px;width:100%;max-width:calc((100dvh - var(--reserved)) * 1.777 + 2px);justify-self:center}
+  .slide{width:fit-content;max-width:100%;margin:auto}
+  .slide img{width:auto;max-width:100%;max-height:calc(100dvh - var(--reserved))}
+  .controls{margin-top:10px}
+  article{padding-bottom:60px;font-size:16px}
+  .lesson{margin-top:14px}
+  .lesson h2{font-size:23px}
+  .slidesOnly .layout{grid-template-columns:100%}
+  .slidesOnly .sheet{--reserved:136px}
+  .slidesOnly article,.slidesOnly .controls+div{display:none}
+}

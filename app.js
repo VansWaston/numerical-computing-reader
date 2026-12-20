@@ -75,7 +75,8 @@ function show(){
   reader.hidden=false
   document.title=note.title+' · '+d.name+' P'+p+' | 数值计算'
   reader.innerHTML=`<div class="bar"><a href="#home">← 目录</a><h2>${d.label} · ${d.name}</h2>
-    <a target="_blank" rel="noopener" href="${pdf(id)}#page=${p}">原课件 PDF ↗</a></div>
+    <a target="_blank" rel="noopener" href="${pdf(id)}#page=${p}">原课件 PDF ↗</a>
+    <button id="toggleNotes" aria-controls="notes"></button></div>
     <div class="layout"><div class="sheet">
     <button class="slide" aria-label="放大当前页"><img src="slides/${id}/${p}.webp" alt="${d.name} 第 ${p} 页"></button>
     <progress max="${total}" value="${p}"></progress>
@@ -84,7 +85,7 @@ function show(){
     <input type="number" min="1" max="${total}" value="${p}" aria-label="跳转页码" required> / ${total}
     <button type="button" class="primary" id="next" ${p===total?'disabled':''}>下一页</button>
     </form><div>← → 翻页　·　输入页码回车跳转　·　点击课件放大</div></div>
-    <article><select aria-label="按小节跳转">${d.sections.map(x=>
+    <article id="notes"><select aria-label="按小节跳转">${d.sections.map(x=>
       `<option value="${x.p}" ${s===x?'selected':''}>P${x.p}　${x.title}</option>`).join('')}</select>
     <div class="lesson">
       <small>逐页伴读　/　P${p}</small><h2 id="lessonTitle"></h2>
@@ -105,6 +106,17 @@ function show(){
     <details><summary>查看答案</summary>${s.a}</details></details></details>
     <details><summary>切换课件</summary>${course.map(([n,,title])=>
       `<div><a href="${link(n)}">${title}</a></div>`).join('')}</details></article></div>`
+  const toggleNotes=$('#toggleNotes')
+  function updateNotesButton(){
+    const collapsed=reader.classList.contains('slidesOnly')
+    toggleNotes.textContent=collapsed?'显示伴读':'收起伴读'
+    toggleNotes.setAttribute('aria-expanded',String(!collapsed))
+  }
+  toggleNotes.onclick=()=>{
+    reader.classList.toggle('slidesOnly')
+    updateNotesButton()
+  }
+  updateNotesButton()
   $('#lessonTitle').textContent=note.title
   for(const field of ['explanation','context','derivation','example','question','answer']){
     $('#'+field).textContent=note[field]

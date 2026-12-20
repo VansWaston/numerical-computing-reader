@@ -21,7 +21,9 @@ for(const [id] of course){
     const body=lines.slice()
     if([0,1,2,3,5,6].includes(id)) body.splice(0,2)
     const extra=p===section.p ? Object.values(section).join(' ') : ''
-    index.push({id,p,title:section.title,text:normalize(body.join(' ')+extra+(i?'':label+name+intro))})
+    const note=decks[id].notes[i]
+    const text=[...body,extra,label,name,section.title,...Object.values(note),i?'':intro].join(' ')
+    index.push({id,p,title:note.title,text:normalize(text)})
   })
 }
 function search(){
@@ -67,14 +69,14 @@ function show(){
   if(!current)homeScroll=scrollY
   current=route
   const [id,p]=route, d=decks[id], total=d.pages.length
-  const s=d.sections.findLast(x=>x.p<=p)
+  const s=d.sections.findLast(x=>x.p<=p), note=d.notes[p-1]
   try{localStorage.setItem('nc-last',link(id,p))}catch{}
   resume.hidden=home.hidden=true
   reader.hidden=false
-  document.title=d.name+' · P'+p+' | 数值计算'
+  document.title=note.title+' · '+d.name+' P'+p+' | 数值计算'
   reader.innerHTML=`<div class="bar"><a href="#home">← 目录</a><h2>${d.label} · ${d.name}</h2>
     <a target="_blank" rel="noopener" href="${pdf(id)}#page=${p}">原课件 PDF ↗</a></div>
-    <div class="layout"><div>
+    <div class="layout"><div class="sheet">
     <button class="slide" aria-label="放大当前页"><img src="slides/${id}/${p}.webp" alt="${d.name} 第 ${p} 页"></button>
     <progress max="${total}" value="${p}"></progress>
     <form class="controls">
@@ -84,12 +86,41 @@ function show(){
     </form><div>← → 翻页　·　输入页码回车跳转　·　点击课件放大</div></div>
     <article><select aria-label="按小节跳转">${d.sections.map(x=>
       `<option value="${x.p}" ${s===x?'selected':''}>P${x.p}　${x.title}</option>`).join('')}</select>
-    <aside><small>小节导读　/　P${s.p} 起</small><h3>${s.title}</h3>${s.guide}
+    <div class="lesson">
+      <small>逐页伴读　/　P${p}</small><h2 id="lessonTitle"></h2>
+      <p id="explanation"></p><p id="context"></p>
+      <h3>公式推导</h3>
+      <p id="derivation"></p>
+      <div class="equation" tabindex="0" aria-label="本页公式"></div>
+      <h3>计算例题</h3><p id="example"></p>
+      <aside class="quiz"><strong>本页自测</strong><p id="question"></p>
+        <details><summary>查看答案</summary><p id="answer"></p></details>
+      </aside>
+    </div>
+    <div class="bottomNav"><button data-step="-1" ${p===1?'disabled':''}>← 上一页</button>
+      <a href="#home">目录</a><button data-step="1" ${p===total?'disabled':''}>下一页 →</button></div>
+    <details><summary>相关公式</summary><div class="reference"></div></details>
+    <details><summary>小节回顾 · ${s.title}</summary><p>${s.guide}</p>
     <details><summary>小节自测</summary><p>${s.q}</p>
-    <details><summary>查看答案</summary>${s.a}</details></details></aside>
+    <details><summary>查看答案</summary>${s.a}</details></details></details>
     <details><summary>切换课件</summary>${course.map(([n,,title])=>
       `<div><a href="${link(n)}">${title}</a></div>`).join('')}</details></article></div>`
+  $('#lessonTitle').textContent=note.title
+  for(const field of ['explanation','context','derivation','example','question','answer']){
+    $('#'+field).textContent=note[field]
+  }
+  const equation=$('.equation')
+  // Wrap independent clauses at commas, keeping each mathematical expression intact.
+  for(const part of note.formula.split(/(?<=,)\s*\\q{1,2}uad\s*/)){
+    const span=document.createElement('span')
+    katex.render(part,span,{displayMode:false,throwOnError:false})
+    equation.append(span)
+  }
+  katex.render(note.reference,$('.reference'),{throwOnError:false})
   const go=n=>{location.hash=link(id,n)}
+  for (const button of reader.querySelectorAll('[data-step]')){
+    button.onclick=()=>go(p+Number(button.dataset.step))
+  }
   $('#next').onclick=()=>go(p+1)
   $('#prev').onclick=()=>go(p-1)
   $('select').onchange=e=>go(e.target.value)

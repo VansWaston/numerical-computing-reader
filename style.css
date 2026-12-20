@@ -42,7 +42,7 @@ footer,summary,.links{font-size:15px}
 #reader{width:min(94%,1280px)}
 .bar{justify-content:space-between;gap:10px;margin-bottom:18px}
 .bar h2{font-size:22px;margin:0 auto 0 0}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:24px}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(390px,1fr);gap:32px;align-items:start}
 .slide{display:block;padding:0;overflow:hidden;width:100%;cursor:zoom-in}
 img{display:block;width:100%}
 .controls{gap:10px;justify-content:center;margin-top:16px}
@@ -59,3 +59,26 @@ dialog button{position:fixed;right:3vw;top:3vh;background:var(--ink);color:white
 dialog::backdrop{background:#112735ce}
 @media(max-width:960px){.layout{display:block}article{margin-top:18px}#reader{max-width:800px}}
 @media(max-width:680px){.hero svg{display:none}.hero{margin:0 0 18px}body{font-size:16px}aside{padding:15px}aside div+div{margin-top:8px}.controls{gap:7px}.controls button{padding:6px 10px}nav{gap:10px;font-size:14px}.brand{font-size:16px}main{padding-top:22px}.bar h2{width:100%}h2{font-size:22px}.search{padding:11px}.actions{gap:16px}}
+
+/* 逐页伴读 */
+.sheet{position:sticky;top:16px;min-width:0}
+article{min-width:0;overflow-wrap:anywhere}
+.lesson{margin-top:20px;line-height:1.8}
+.lesson h2{font-size:25px;line-height:1.4}
+.lesson h3{font-size:18px;color:var(--green);margin:18px 0 6px}
+.lesson p{margin:8px 0;color:var(--ink)}
+.equation{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;overflow-x:auto;padding:15px;background:#edf1ec;border:1px solid #dbe6df;border-radius:8px}
+.equation .katex{font-size:1.1em}
+.quiz{border-left:4px solid #187b70;margin-top:20px}
+.quiz details{padding-top:8px;margin-top:10px}
+.quiz summary{width:max-content}
+#answer{margin:10px 0 0}
+.reference{overflow-x:auto;padding:14px 2px}
+.bottomNav{display:none}
+@media(max-width:960px){
+  .sheet{position:static}
+  .lesson{margin:18px 0}
+  .lesson h2{font-size:23px}
+  .bottomNav{display:flex;align-items:center;justify-content:space-between}
+}
+@media(max-height:700px) and (min-width:961px){.sheet{position:static}}

@@ -17,9 +17,14 @@ let count=0
 for (const [i,d] of decks.entries()){
   load('notes/'+i+'.js')
   assert(fs.existsSync('ppt/'+d.file))
+  assert.equal(d.sections[0].p,1)
+  for(const s of d.sections) {
+    assert(s.p<=s.end && s.end<=d.notes.length && s.q && s.a, i+' '+s.title)
+  }
   for (const [j,n] of d.notes.entries()){
     const key=i+'/p'+(j+1)
     assert(fs.existsSync('slides/'+i+'/'+(j+1)+'.webp'),key)
+    assert.equal(d.sections.filter(s=>s.p<=j+1 && j+1<=s.end).length,1,key)
     assert(n.question.endsWith('？'), key)
     for(const [field,seen] of Object.entries(sets)){
       assert(!seen.has(n[field]),key+' 重复 '+field+' '+n[field])

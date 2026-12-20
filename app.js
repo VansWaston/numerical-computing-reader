@@ -20,7 +20,7 @@ for(const [id] of course){
     const p=i+1, section=sections.findLast(s=>s.p<=p)
     const body=lines.slice()
     if([0,1,2,3,5,6].includes(id)) body.splice(0,2)
-    const extra=p===section.p ? Object.values(section).join(' ') : ''
+    const extra=p===section.end ? [section.guide,section.q,section.a].join(' ') : ''
     const note=decks[id].notes[i]
     const text=[...body,extra,label,name,section.title,...Object.values(note),i?'':intro].join(' ')
     index.push({id,p,title:note.title,text:normalize(text)})
@@ -85,27 +85,36 @@ function show(){
     <input type="number" min="1" max="${total}" value="${p}" aria-label="跳转页码" required> / ${total}
     <button type="button" class="primary" id="next" ${p===total?'disabled':''}>下一页</button>
     </form><div>← → 翻页　·　输入页码回车跳转　·　点击课件放大</div></div>
-    <article id="notes"><select aria-label="按小节跳转">${d.sections.map(x=>
-      `<option value="${x.p}" ${s===x?'selected':''}>P${x.p}　${x.title}</option>`).join('')}</select>
+    <article id="notes"><select aria-label="按小节和页码跳转"></select>
     <div class="lesson">
-      <small>逐页伴读　/　P${p}</small><h2 id="lessonTitle"></h2>
+      <small>${s.title}　/　P${p}</small><h2 id="lessonTitle"></h2>
       <p id="explanation"></p><p id="context"></p>
       <h3>公式推导</h3>
       <p id="derivation"></p>
       <div class="equation" tabindex="0" aria-label="本页公式"></div>
-      <h3>计算例题</h3><p id="example"></p>
-      <aside class="quiz"><strong>本页自测</strong><p id="question"></p>
+      <h3>计算例题 · P${p}</h3><p id="example"></p>
+      <aside class="quiz"><strong>本页自测 · P${p}</strong><p id="question"></p>
         <details><summary>查看答案</summary><p id="answer"></p></details>
       </aside>
     </div>
     <div class="bottomNav"><button data-step="-1" ${p===1?'disabled':''}>← 上一页</button>
       <a href="#home">目录</a><button data-step="1" ${p===total?'disabled':''}>下一页 →</button></div>
     <details><summary>相关公式</summary><div class="reference"></div></details>
-    <details><summary>小节回顾 · ${s.title}</summary><p>${s.guide}</p>
+    ${p===s.end ? `<details><summary>小节回顾 · ${s.title}</summary><p>${s.guide}</p>
     <details><summary>小节自测</summary><p>${s.q}</p>
-    <details><summary>查看答案</summary>${s.a}</details></details></details>
+    <details><summary>查看答案</summary>${s.a}</details></details></details>` : ''}
     <details><summary>切换课件</summary>${course.map(([n,,title])=>
       `<div><a href="${link(n)}">${title}</a></div>`).join('')}</details></article></div>`
+  const picker=$('#notes select')
+  for(const section of d.sections){
+    const group=document.createElement('optgroup')
+    group.label=section.title
+    for(let page=section.p;page<=section.end;page++){
+      group.append(new Option('P'+page+'　'+d.notes[page-1].title,page))
+    }
+    picker.append(group)
+  }
+  picker.value=String(p)
   const toggleNotes=$('#toggleNotes')
   function updateNotesButton(){
     const collapsed=reader.classList.contains('slidesOnly')
@@ -135,7 +144,7 @@ function show(){
   }
   $('#next').onclick=()=>go(p+1)
   $('#prev').onclick=()=>go(p-1)
-  $('select').onchange=e=>go(e.target.value)
+  picker.onchange=e=>go(e.target.value)
   $('.controls').onsubmit=e=>{e.preventDefault();go($('.controls input').valueAsNumber)}
   $('.slide').onclick=()=>{
     $('dialog img').src=$('.slide img').src
